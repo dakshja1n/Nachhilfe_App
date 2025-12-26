@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "837507274726",
+    "project_id": "nachhilfeapp-bc22c",
+    "storage_bucket": "nachhilfeapp-bc22c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:837507274726:android:084af52763c04661df2827",
+        "android_client_info": {
+          "package_name": "com.example.nachhilfe_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDIohcn43TmOo76LrHdX0SiHgvlTZ4-rvU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
