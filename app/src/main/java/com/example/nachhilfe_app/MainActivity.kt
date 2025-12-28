@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.example.nachhilfe_app.screens.HomeScreen
 import com.example.nachhilfe_app.tutors.TutorViewModel
 import com.example.nachhilfe_app.tutors.TutorViewModelFactory
 import com.example.nachhilfe_app.ui.theme.Nachhilfe_AppTheme
@@ -50,12 +51,7 @@ fun TutorApp(modifier: Modifier = Modifier, viewModel: TutorViewModel) {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(text = "Welcome to the Tutor App!")
-        Button(onClick = { 
-            // Example: Add a new tutor. In a real app, you'd get this from user input.
-            viewModel.addTutor(name = "New Tutor", age = 28)
-        }) {
-            Text("Add a Test Tutor")
-        }
+        HomeScreen(viewModel)
+
     }
 }
