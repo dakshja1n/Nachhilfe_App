@@ -20,4 +20,16 @@ class TutorRepository {
     suspend fun addTutor(tutor: Tutor) {
         tutorCollection.add(tutor).await()
     }
+
+    suspend fun deleteTutor(tutorId: String, userId: String) {
+        val tutorDocRef = tutorCollection.document(tutorId)
+        val tutorDoc = tutorDocRef.get().await()
+
+        if (tutorDoc.exists() && tutorDoc.getString("userId") == userId) {
+            tutorDocRef.delete().await()
+        } else {
+            // Optional: You could log a warning or throw an exception here
+            // if a user tries to delete an entry that isn't theirs.
+        }
+    }
 }
