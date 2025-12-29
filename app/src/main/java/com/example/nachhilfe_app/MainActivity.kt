@@ -108,7 +108,10 @@ fun TutorApp(
             }
 
             composable(route = Screens.CreateTutor.name) {
-                CreateTutorScreen()
+                CreateTutorScreen(
+                    viewModel = viewModel,
+                    navController = navController
+                )
             }
 
         }
