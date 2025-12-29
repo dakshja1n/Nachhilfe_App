@@ -5,57 +5,115 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.example.nachhilfe_app.screens.CreateTutorScreen
+import com.example.nachhilfe_app.screens.HomeScreen
 import com.example.nachhilfe_app.tutors.TutorViewModel
 import com.example.nachhilfe_app.tutors.TutorViewModelFactory
 import com.example.nachhilfe_app.ui.theme.Nachhilfe_AppTheme
 import com.example.nachhilfe_app.util.UserIdManager
+
+enum class Screens(val title: String) {
+    Home("Home"),
+    CreateTutor("Create Tutor")
+}
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        // 1. Get the unique user ID
         val userId = UserIdManager(applicationContext).getUserId()
-
-        // 2. Create the ViewModel using the Factory
         val viewModel: TutorViewModel by viewModels { TutorViewModelFactory(userId) }
 
         setContent {
             Nachhilfe_AppTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    TutorApp(modifier = Modifier.padding(innerPadding), viewModel = viewModel)
-                }
+                TutorApp(viewModel = viewModel)
             }
         }
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TutorApp(modifier: Modifier = Modifier, viewModel: TutorViewModel) {
-    // A simple UI to demonstrate adding a tutor.
-    // You can build your full UI here, collecting `viewModel.tutors` to display the list.
-    Column(
+fun TutorApp(
+    modifier: Modifier = Modifier,
+    viewModel: TutorViewModel,
+    navController: NavHostController = rememberNavController()
+) {
+    // Get current back stack entry
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    // Get the name of the current screen
+    val currentScreen = Screens.valueOf(
+        backStackEntry?.destination?.route ?: Screens.Home.name
+    )
+
+    Scaffold(
         modifier = modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(text = "Welcome to the Tutor App!")
-        Button(onClick = { 
-            // Example: Add a new tutor. In a real app, you'd get this from user input.
-            viewModel.addTutor(name = "New Tutor", age = 28)
-        }) {
-            Text("Add a Test Tutor")
+        topBar = {
+            TopAppBar(
+                title = { Text("Angebote") },
+                navigationIcon = {
+                    if (navController.previousBackStackEntry != null) {
+                        IconButton(onClick = { navController.navigateUp() }) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = "Back"
+                            )
+
+                        }
+                    }
+                }
+            )
+        },
+        floatingActionButton = {
+            if (currentScreen == Screens.Home) {
+                FloatingActionButton(onClick = {
+                    navController.navigate(Screens.CreateTutor.name)
+                }) {
+                    Icon(Icons.Default.Add, contentDescription = "Add Tutor")
+                }
+            }
+        }
+    ) { innerPadding ->
+
+        NavHost(
+            navController = navController,
+            startDestination = Screens.Home.name,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+        ) {
+            composable(route = Screens.Home.name) {
+                HomeScreen(viewModel = viewModel)
+            }
+
+            composable(route = Screens.CreateTutor.name) {
+                CreateTutorScreen(
+                    viewModel = viewModel,
+                    navController = navController
+                )
+            }
+
         }
     }
 }
