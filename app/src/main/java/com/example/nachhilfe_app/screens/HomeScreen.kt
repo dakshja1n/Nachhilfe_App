@@ -34,13 +34,17 @@ fun HomeScreen( viewModel: TutorViewModel, modifier: Modifier = Modifier) {
         modifier = modifier.padding(16.dp)
     ) {
         items(tutors) { tutor ->
-            TutorListItem(tutor = tutor, onDeleteClick = { viewModel.deleteTutor(tutor.id) })
+            TutorListItem(
+                tutor = tutor,
+                isOwner = viewModel.userId == tutor.userId, // Check for ownership here
+                onDeleteClick = { viewModel.deleteTutor(tutor.id) }
+            )
         }
     }
 }
 
 @Composable
-fun TutorListItem(tutor: Tutor, onDeleteClick: () -> Unit) {
+fun TutorListItem(tutor: Tutor, isOwner: Boolean, onDeleteClick: () -> Unit) {
     Card(
         colors = CardDefaults.cardColors(MaterialTheme.colorScheme.primaryContainer),
         modifier = Modifier
@@ -65,9 +69,11 @@ fun TutorListItem(tutor: Tutor, onDeleteClick: () -> Unit) {
                     color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
             }
-            Spacer(modifier = Modifier.width(16.dp))
-            Button(onClick = onDeleteClick) {
-                Text("Delete")
+            if (isOwner) { // Conditionally display the button
+                Spacer(modifier = Modifier.width(16.dp))
+                Button(onClick = onDeleteClick) {
+                    Text("Delete")
+                }
             }
         }
     }

@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-class TutorViewModel(private val userId: String) : ViewModel() {
+class TutorViewModel(val userId: String) : ViewModel() {
     private val repository = TutorRepository()
 
     val tutors: StateFlow<List<Tutor>> = repository.getTutors()
