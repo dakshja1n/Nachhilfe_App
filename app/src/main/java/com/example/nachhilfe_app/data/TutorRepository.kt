@@ -39,7 +39,7 @@ class TutorRepository {
             tutorRef.update(
                 FirestoreCollections.TutorFields.NAME, name,
                 FirestoreCollections.TutorFields.AGE, age
-            )
+            ).await()
         }
     }
 }
