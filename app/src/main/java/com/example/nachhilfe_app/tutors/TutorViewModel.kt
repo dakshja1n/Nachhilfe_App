@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.nachhilfe_app.data.Tutor
 import com.example.nachhilfe_app.data.TutorRepository
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -17,12 +18,22 @@ class TutorViewModel(val userId: String) : ViewModel() {
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
     //This function now expects a name and age, and it will construct the Tutor object itself
+    private val _isLoading = MutableStateFlow(false)
+    val isLoading: StateFlow<Boolean> = _isLoading
+
     fun addTutor(name: String, age: Int) {
         viewModelScope.launch {
-            val newTutor = Tutor(name = name, age = age, userId = userId)
-            repository.addTutor(newTutor)
+            _isLoading.value = true
+            try {
+                repository.addTutor(Tutor(name = name, age = age, userId = userId))
+            } catch (e: Exception) {
+                // Optional: handle error, e.g., log it
+            } finally {
+                _isLoading.value = false
+            }
         }
     }
+
 
     //This function now only needs the tutor's ID
     fun deleteTutor(tutorId: String) {

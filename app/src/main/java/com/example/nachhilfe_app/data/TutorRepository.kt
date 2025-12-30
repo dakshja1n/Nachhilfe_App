@@ -27,7 +27,7 @@ class TutorRepository {
         val snapshot = tutorRef.get().await()
             // Ref = pointer
             // snapshot = data
-        if (snapshot.exists() && snapshot.getString("userId") == userId) {
+        if (snapshot.exists() && snapshot.getString(FirestoreCollections.TutorFields.USER_ID) == userId) {
             tutorRef.delete().await()
         } else {
             // Optional: You could log a warning or throw an exception here
