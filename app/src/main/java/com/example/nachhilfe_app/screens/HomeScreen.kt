@@ -29,6 +29,7 @@ import androidx.navigation.NavController
 import com.example.nachhilfe_app.Screens
 import com.example.nachhilfe_app.data.Tutor
 import com.example.nachhilfe_app.tutors.TutorViewModel
+import java.text.NumberFormat
 
 
 @Composable
@@ -90,8 +91,19 @@ private fun TutorListItem(tutor: Tutor, isOwner: Boolean, viewModel: TutorViewMo
                     style = MaterialTheme.typography.headlineSmall
                 )
                 Text(
-                    text = "Age: ${tutor.age}",
+                    text = "Alter: ${tutor.age}",
                     color = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+                Text(
+                    text = try {
+                        "Klasse ${tutor.classes.min()} bis ${tutor.classes.max()}"
+                    } catch (e: NoSuchElementException) {
+                        "Keine Klassen"
+                    }
+                )
+                val format: NumberFormat = NumberFormat.getCurrencyInstance()
+                Text(
+                    text = "Preis: ${format.format(tutor.price)} "
                 )
             }
             if (isOwner) { // Conditionally display the button

@@ -2,10 +2,13 @@ package com.example.nachhilfe_app.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -24,8 +27,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.nachhilfe_app.Screens
@@ -42,6 +47,9 @@ fun CommonScreenUi(
 ) {
     var name by rememberSaveable { mutableStateOf("") }
     var age by rememberSaveable { mutableStateOf("") }
+    var minClass by rememberSaveable { mutableStateOf("") }
+    var maxClass by rememberSaveable() { mutableStateOf("") }
+    var price by rememberSaveable { mutableStateOf("") }
     var errorMessage by rememberSaveable { mutableStateOf<String?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -88,6 +96,28 @@ fun CommonScreenUi(
                 modifier = Modifier.padding(bottom = 16.dp)
             )
 
+            ClassesInformation(
+                 minClass = minClass,
+                maxClass = maxClass,
+                onValueChange1 = { minClass = it },
+                onValueChange2 = { maxClass = it },
+                keyboardOptions = KeyboardOptions.Default.copy(
+                    keyboardType = KeyboardType.Number,
+                    imeAction = ImeAction.Done
+                ),
+                modifier = Modifier.padding(bottom = 16.dp, start = 8.dp, end = 8.dp)
+            )
+
+            PriceInformation(
+                price = price,
+                onValueChange = { price = it },
+                keyboardOptions = KeyboardOptions.Default.copy(
+                    keyboardType = KeyboardType.Number,
+                    imeAction = ImeAction.Done
+                ),
+                modifier = Modifier.padding(bottom = 16.dp, start = 8.dp, end = 8.dp)
+            )
+
             TutorButton(
                 text = buttonText,
                 modifier = Modifier.padding(bottom = 16.dp),
@@ -131,6 +161,83 @@ private fun EnterInformation(
         modifier = modifier,
         leadingIcon = leadingIcon
     )
+}
+
+@Composable
+fun ClassesInformation(
+    minClass: String,
+    maxClass: String,
+    onValueChange1: (String) -> Unit,
+    onValueChange2: (String) -> Unit,
+    keyboardOptions: KeyboardOptions,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+    ) {
+        Text(
+            text = "Klasse",
+            modifier = Modifier.padding(8.dp)
+
+        )
+
+        OutlinedTextField(
+            value = minClass,
+            onValueChange = onValueChange1,
+            textStyle = MaterialTheme.typography.bodyLarge.copy(textAlign = TextAlign.Center),
+            keyboardOptions = keyboardOptions,
+            modifier = Modifier
+                .padding(8.dp)
+                .sizeIn(maxWidth = 64.dp, maxHeight = 52.dp)
+
+
+        )
+
+        Text(
+            text = "bis",
+            modifier = Modifier.padding(8.dp)
+        )
+
+        OutlinedTextField(
+            value = maxClass,
+            onValueChange = onValueChange2,
+            textStyle = MaterialTheme.typography.bodyLarge.copy(textAlign = TextAlign.Center),
+            keyboardOptions = keyboardOptions,
+            modifier = Modifier
+                .padding(8.dp)
+                .sizeIn(maxWidth = 64.dp, maxHeight = 52.dp)
+        )
+    }
+}
+
+@Composable
+fun PriceInformation(
+    price: String,
+    onValueChange: (String) -> Unit,
+    keyboardOptions: KeyboardOptions,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+    ) {
+        Text(
+            text = "Preis pro Stunde:",
+            modifier = Modifier.padding(8.dp)
+        )
+        OutlinedTextField(
+            value = price,
+            onValueChange = onValueChange,
+            keyboardOptions = keyboardOptions,
+            modifier = Modifier
+                .padding(8.dp)
+                .sizeIn(maxWidth = 100.dp, maxHeight = 52.dp)
+
+        )
+    }
 }
 
 @Composable
