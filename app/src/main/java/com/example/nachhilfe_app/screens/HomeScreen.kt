@@ -40,6 +40,7 @@ fun HomeScreen(viewModel: TutorViewModel, modifier: Modifier = Modifier) {
         ) {
             CircularProgressIndicator()
         }
+        //For Loading Screen
     } else {
         LazyColumn(
             verticalArrangement = Arrangement.Top,
