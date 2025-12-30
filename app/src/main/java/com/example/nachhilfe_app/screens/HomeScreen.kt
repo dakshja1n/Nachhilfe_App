@@ -96,7 +96,7 @@ private fun TutorListItem(tutor: Tutor, isOwner: Boolean, viewModel: TutorViewMo
                 )
                 Text(
                     text = try {
-                        "Klasse ${tutor.classes.min()} bis ${tutor.classes.max()}"
+                        "Klasse ${tutor.minClass} bis ${tutor.maxClass}"
                     } catch (e: NoSuchElementException) {
                         "Keine Klassen"
                     }

@@ -17,6 +17,7 @@ fun EditScreen(
         nameLabel = "New Name",
         ageLabel = "New Age",
         buttonText = "Edit Tutor",
+        isEdit = true,
         modifier = modifier
     )
 }

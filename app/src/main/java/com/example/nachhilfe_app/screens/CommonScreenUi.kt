@@ -43,17 +43,18 @@ fun CommonScreenUi(
     nameLabel: String,
     ageLabel: String,
     buttonText: String,
+    isEdit: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     var name by rememberSaveable { mutableStateOf("") }
     var age by rememberSaveable { mutableStateOf("") }
     var minClass by rememberSaveable { mutableStateOf("") }
-    var maxClass by rememberSaveable() { mutableStateOf("") }
+    var maxClass by rememberSaveable { mutableStateOf("") }
     var price by rememberSaveable { mutableStateOf("") }
     var errorMessage by rememberSaveable { mutableStateOf<String?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
 
-    ShowSnackbar(errorMessage, snackbarHostState)
+    ShowSnackbar(errorMessage, snackbarHostState) { errorMessage = null }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -91,7 +92,7 @@ fun CommonScreenUi(
                 label = ageLabel,
                 keyboardOptions = KeyboardOptions.Default.copy(
                     keyboardType = KeyboardType.Number,
-                    imeAction = ImeAction.Done
+                    imeAction = ImeAction.Next
                 ),
                 modifier = Modifier.padding(bottom = 16.dp)
             )
@@ -103,7 +104,7 @@ fun CommonScreenUi(
                 onValueChange2 = { maxClass = it },
                 keyboardOptions = KeyboardOptions.Default.copy(
                     keyboardType = KeyboardType.Number,
-                    imeAction = ImeAction.Done
+                    imeAction = ImeAction.Next
                 ),
                 modifier = Modifier.padding(bottom = 16.dp, start = 8.dp, end = 8.dp)
             )
@@ -125,17 +126,39 @@ fun CommonScreenUi(
                 val trimmedName = name.trim()
                 val trimmedAge = age.trim()
                 val ageAsInt = trimmedAge.toIntOrNull()
+                val minClassAsInt = minClass.toIntOrNull()
+                val maxClassAsInt = maxClass.toIntOrNull()
+                val priceAsDouble = price.toDoubleOrNull()
+
+                // Perform validation
 
                 when {
-                    trimmedName.isBlank() || trimmedAge.isBlank() -> {
+                    trimmedName.isBlank() || trimmedAge.isBlank() || minClassAsInt == null || maxClassAsInt == null || priceAsDouble == null -> {
                         errorMessage = "Please fill out all fields."
                     }
                     ageAsInt == null -> {
                         errorMessage = "Please enter a valid number for age."
                     }
+                    minClassAsInt > maxClassAsInt -> {
+                        errorMessage = "Please enter a valid range for classes."
+                    }
+                    minClassAsInt < 5 -> {
+                        errorMessage = "Please enter a valid range for classes."
+                    }
+                    maxClassAsInt > 12 -> {
+                        errorMessage = "Please enter a valid range for classes."
+                    }
+
+                    isEdit -> {
+                        viewModel.editTutor(viewModel.currentTutor!!.id, trimmedName, ageAsInt, minClassAsInt, maxClassAsInt, priceAsDouble)
+                        navController.popBackStack(Screens.Home.name, inclusive = false)
+
+                    }
+
                     else -> {
+
                         // Validation passed
-                        viewModel.addTutor(trimmedName, ageAsInt)
+                        viewModel.addTutor(trimmedName, ageAsInt, minClassAsInt, maxClassAsInt, priceAsDouble)
                         navController.popBackStack(Screens.Home.name, inclusive = false)
                     }
                 }
@@ -255,13 +278,18 @@ private fun TutorButton(
 }
 
 @Composable
-private fun ShowSnackbar(errorMessage: String?, snackbarHostState: SnackbarHostState) {
+private fun ShowSnackbar(
+    errorMessage: String?,
+    snackbarHostState: SnackbarHostState,
+    onSnackbarShown: () -> Unit
+) {
     LaunchedEffect(errorMessage) {
         if (errorMessage != null) {
             snackbarHostState.showSnackbar(
                 message = errorMessage,
                 duration = SnackbarDuration.Short
             )
+            onSnackbarShown()
         }
     }
 }

@@ -8,7 +8,8 @@ data class Tutor(
     val userId: String = "", // The unique ID of the user who created this entry
     val name: String = "",
     val age: Int = 0, // Using Int for age
-    val classes: List<Int> = emptyList(),
+    val minClass: Int = 0,
+    val maxClass: Int = 0,
     val price: Double = 0.0
 ){
 }

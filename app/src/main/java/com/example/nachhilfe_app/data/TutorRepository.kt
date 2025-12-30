@@ -6,7 +6,6 @@ import com.google.firebase.firestore.toObjects
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
-import com.example.nachhilfe_app.data.FirestoreCollections
 
 class TutorRepository {
     private val db = FirebaseFirestore.getInstance()
@@ -32,13 +31,24 @@ class TutorRepository {
         }
     }
 
-    suspend fun editTutor(tutorId: String, name: String, age: Int, userId: String) {
+    suspend fun editTutor(
+        tutorId: String,
+        name: String,
+        age: Int,
+        minClass: Int,
+        maxClass: Int,
+        price: Double,
+        userId: String
+    ) {
         val tutorRef = tutorCollection.document(tutorId)
         val snapshot = tutorRef.get().await()
         if (snapshot.exists() && snapshot.getString(FirestoreCollections.TutorFields.USER_ID) == userId) {
             tutorRef.update(
                 FirestoreCollections.TutorFields.NAME, name,
-                FirestoreCollections.TutorFields.AGE, age
+                FirestoreCollections.TutorFields.AGE, age,
+                FirestoreCollections.TutorFields.MINCLASS, minClass,
+                FirestoreCollections.TutorFields.MAXCLASS, maxClass,
+                FirestoreCollections.TutorFields.PRICE, price
             ).await()
         }
     }
