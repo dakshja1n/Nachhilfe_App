@@ -9,10 +9,5 @@ data class Tutor(
     val name: String = "",
     val age: Int = 0 // Using Int for age
 ){
-    init{
-        require(name.isNotBlank()) { "Name cannot be blank" }
-        require(age >= 0) { "Age must be non-negative" }
-    }
-    // Prevents invalid data from being added.
 }
 
