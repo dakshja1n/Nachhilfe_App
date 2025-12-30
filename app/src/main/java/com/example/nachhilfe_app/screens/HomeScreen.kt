@@ -60,7 +60,7 @@ fun HomeScreen(viewModel: TutorViewModel, modifier: Modifier = Modifier) {
 
 
 @Composable
-fun TutorListItem(tutor: Tutor, isOwner: Boolean, onDeleteClick: () -> Unit) {
+private fun TutorListItem(tutor: Tutor, isOwner: Boolean, onDeleteClick: () -> Unit) {
     Card(
         colors = CardDefaults.cardColors(MaterialTheme.colorScheme.primaryContainer),
         modifier = Modifier

@@ -112,7 +112,7 @@ fun CreateTutorScreen(
 }
 
 @Composable
-fun ShowSnackbar(errorMessage: String?, snackbarHostState: SnackbarHostState) {
+private fun ShowSnackbar(errorMessage: String?, snackbarHostState: SnackbarHostState) {
     LaunchedEffect(errorMessage) {
         if (errorMessage != null) {
             snackbarHostState.showSnackbar(
@@ -124,7 +124,7 @@ fun ShowSnackbar(errorMessage: String?, snackbarHostState: SnackbarHostState) {
 }
 
 @Composable
-fun CreateTutorButton(
+private fun CreateTutorButton(
     text: String,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
@@ -137,7 +137,7 @@ fun CreateTutorButton(
     }
 }
 @Composable
-fun EnterInformation(
+private fun EnterInformation(
     value: String,
     onValueChange: (String) -> Unit,
     label: String,
