@@ -42,16 +42,7 @@ fun CreateTutorScreen(
     val snackbarHostState = remember { SnackbarHostState() }
 
     // This effect runs when `errorMessage` changes, showing the snackbar
-    LaunchedEffect(errorMessage) {
-
-        if(errorMessage != null) {
-            snackbarHostState.showSnackbar(
-                message = errorMessage!!,
-                duration = SnackbarDuration.Short
-            )
-        }
-        errorMessage = null
-    }
+    ShowSnackbar(errorMessage, snackbarHostState)
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -94,35 +85,57 @@ fun CreateTutorScreen(
                 modifier = Modifier.padding(bottom = 16.dp)
             )
 
-            Button(
-                onClick = {
-                    val trimmedName = name.trim()
-                    val trimmedAge = age.trim()
-                    val ageAsInt = trimmedAge.toIntOrNull()
-
-                    when {
-                        trimmedName.isBlank() || trimmedAge.isBlank() -> {
-                            errorMessage = "Please fill out all fields."
-                        }
-                        ageAsInt == null -> {
-                            errorMessage = "Please enter a valid number for age."
-                        }
-                        else -> {
-                            // Validation passed
-                            viewModel.addTutor(trimmedName, ageAsInt)
-                            navController.popBackStack(Screens.Home.name, inclusive = false)
-                        }
-                    }
-                },
-                modifier = Modifier.padding(bottom = 16.dp)
+            CreateTutorButton(
+                text = "Create Tutor",
+                modifier = Modifier.padding(bottom = 16.dp),
             ) {
-                Text("Create Tutor")
+                val trimmedName = name.trim()
+                val trimmedAge = age.trim()
+                val ageAsInt = trimmedAge.toIntOrNull()
+
+                when {
+                    trimmedName.isBlank() || trimmedAge.isBlank() -> {
+                        errorMessage = "Please fill out all fields."
+                    }
+                    ageAsInt == null -> {
+                        errorMessage = "Please enter a valid number for age."
+                    }
+                    else -> {
+                        // Validation passed
+                        viewModel.addTutor(trimmedName, ageAsInt)
+                        navController.popBackStack(Screens.Home.name, inclusive = false)
+                    }
+                }
             }
         }
     }
 }
 
+@Composable
+fun ShowSnackbar(errorMessage: String?, snackbarHostState: SnackbarHostState) {
+    LaunchedEffect(errorMessage) {
+        if (errorMessage != null) {
+            snackbarHostState.showSnackbar(
+                message = errorMessage,
+                duration = SnackbarDuration.Short
+            )
+        }
+    }
+}
 
+@Composable
+fun CreateTutorButton(
+    text: String,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    Button(
+        onClick = onClick,
+        modifier = modifier
+    ) {
+        Text(text = text)
+    }
+}
 @Composable
 fun EnterInformation(
     value: String,
