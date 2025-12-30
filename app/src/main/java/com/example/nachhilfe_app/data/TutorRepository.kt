@@ -31,4 +31,15 @@ class TutorRepository {
             tutorRef.delete().await()
         }
     }
+
+    suspend fun editTutor(tutorId: String, name: String, age: Int, userId: String) {
+        val tutorRef = tutorCollection.document(tutorId)
+        val snapshot = tutorRef.get().await()
+        if (snapshot.exists() && snapshot.getString(FirestoreCollections.TutorFields.USER_ID) == userId) {
+            tutorRef.update(
+                FirestoreCollections.TutorFields.NAME, name,
+                FirestoreCollections.TutorFields.AGE, age
+            )
+        }
+    }
 }

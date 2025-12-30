@@ -26,6 +26,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.nachhilfe_app.screens.CreateTutorScreen
+import com.example.nachhilfe_app.screens.EditScreen
 import com.example.nachhilfe_app.screens.HomeScreen
 import com.example.nachhilfe_app.tutors.TutorViewModel
 import com.example.nachhilfe_app.tutors.TutorViewModelFactory
@@ -34,7 +35,8 @@ import com.example.nachhilfe_app.util.UserIdManager
 
 enum class Screens(val title: String) {
     Home("Home"),
-    CreateTutor("Create Tutor")
+    CreateTutor("Create Tutor"),
+    EditTutor("Edit Tutor")
 }
 
 class MainActivity : ComponentActivity() {
@@ -104,7 +106,10 @@ fun TutorApp(
                 .padding(innerPadding)
         ) {
             composable(route = Screens.Home.name) {
-                HomeScreen(viewModel = viewModel)
+                HomeScreen(
+                    viewModel = viewModel,
+                    navController = navController
+                )
             }
 
             composable(route = Screens.CreateTutor.name) {
@@ -114,6 +119,12 @@ fun TutorApp(
                 )
             }
 
+            composable(route = Screens.EditTutor.name) {
+                EditScreen(
+                    viewModel = viewModel,
+                    navController = navController,
+                )
+            }
         }
     }
 }

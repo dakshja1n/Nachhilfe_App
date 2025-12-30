@@ -22,6 +22,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.nachhilfe_app.Screens
@@ -31,7 +33,6 @@ import com.example.nachhilfe_app.tutors.TutorViewModel
 fun EditScreen(
     viewModel: TutorViewModel,
     navController: NavController,
-    tutorId: String,
     modifier: Modifier = Modifier
 ) {
     var name by remember { mutableStateOf("") }
@@ -65,7 +66,10 @@ fun EditScreen(
                 value = name,
                 onValueChange = { name = it },
                 label = "New Name",
-                keyboardOptions = KeyboardOptions.Default,
+                keyboardOptions = KeyboardOptions.Default.copy(
+                    keyboardType = KeyboardType.Text,
+                    imeAction = ImeAction.Next
+                ),
                 modifier = Modifier.padding(bottom = 16.dp)
             )
 
@@ -73,7 +77,10 @@ fun EditScreen(
                 value = age,
                 onValueChange = { age = it },
                 label = "New Age",
-                keyboardOptions = KeyboardOptions.Default,
+                keyboardOptions = KeyboardOptions.Default.copy(
+                    keyboardType = KeyboardType.Number,
+                    imeAction = ImeAction.Done
+                ),
                 modifier = Modifier.padding(bottom = 16.dp)
             )
 
@@ -94,8 +101,9 @@ fun EditScreen(
                     }
                     else -> {
                         // Validation passed
-                        viewModel.addTutor(trimmedName, ageAsInt)
+                        viewModel.editTutor(viewModel.currentTutor!!.id, trimmedName, ageAsInt)
                         navController.popBackStack(Screens.Home.name, inclusive = false)
+                        viewModel.currentTutor = null
                     }
                 }
             }
