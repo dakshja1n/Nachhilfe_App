@@ -29,9 +29,6 @@ class TutorRepository {
             // snapshot = data
         if (snapshot.exists() && snapshot.getString(FirestoreCollections.TutorFields.USER_ID) == userId) {
             tutorRef.delete().await()
-        } else {
-            // Optional: You could log a warning or throw an exception here
-            // if a user tries to delete an entry that isn't theirs.
         }
     }
 }
