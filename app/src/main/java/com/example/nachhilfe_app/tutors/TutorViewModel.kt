@@ -17,6 +17,8 @@ class TutorViewModel(val userId: String) : ViewModel() {
     val tutors: StateFlow<List<Tutor>> = repository.getTutors()
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
+    var currentTutor: Tutor? = null
+
     //This function now expects a name and age, and it will construct the Tutor object itself
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading
@@ -39,6 +41,12 @@ class TutorViewModel(val userId: String) : ViewModel() {
     fun deleteTutor(tutorId: String) {
         viewModelScope.launch {
             repository.deleteTutor(tutorId, userId)
+        }
+    }
+
+    fun editTutor(tutorId: String, name: String, age: Int) {
+        viewModelScope.launch {
+            repository.editTutor(tutorId, name, age, userId)
         }
     }
 }
