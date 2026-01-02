@@ -7,6 +7,8 @@ object FirestoreCollections {
         const val USER_ID = "userId"
         const val NAME = "name"
         const val AGE = "age"
+
+        const val EMAIL = "email"
         const val PRICE = "price"
         const val MINCLASS = "minClass"
         const val MAXCLASS = "maxClass"

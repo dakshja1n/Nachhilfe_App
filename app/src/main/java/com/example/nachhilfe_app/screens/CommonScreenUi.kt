@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -22,12 +21,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -42,12 +39,14 @@ fun CommonScreenUi(
     navController: NavController,
     nameLabel: String,
     ageLabel: String,
+    emailLabel: String,
     buttonText: String,
     isEdit: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     var name by rememberSaveable { mutableStateOf("") }
     var age by rememberSaveable { mutableStateOf("") }
+    var email by rememberSaveable { mutableStateOf("") }
     var minClass by rememberSaveable { mutableStateOf("") }
     var maxClass by rememberSaveable { mutableStateOf("") }
     var price by rememberSaveable { mutableStateOf("") }
@@ -97,6 +96,17 @@ fun CommonScreenUi(
                 modifier = Modifier.padding(bottom = 16.dp)
             )
 
+            EnterInformation(
+                value = email,
+                onValueChange = { email = it },
+                label = emailLabel,
+                keyboardOptions = KeyboardOptions.Default.copy(
+                    keyboardType = KeyboardType.Email,
+                    imeAction = ImeAction.Next
+                ),
+                modifier = Modifier.padding(bottom = 16.dp)
+            )
+
             ClassesInformation(
                  minClass = minClass,
                 maxClass = maxClass,
@@ -126,6 +136,7 @@ fun CommonScreenUi(
                 val trimmedName = name.trim()
                 val trimmedAge = age.trim()
                 val ageAsInt = trimmedAge.toIntOrNull()
+                val trimmedEmail = email.trim()
                 val minClassAsInt = minClass.toIntOrNull()
                 val maxClassAsInt = maxClass.toIntOrNull()
                 val priceAsDouble = price.toDoubleOrNull()
@@ -133,12 +144,13 @@ fun CommonScreenUi(
                 // Perform validation
 
                 when {
-                    trimmedName.isBlank() || trimmedAge.isBlank() || minClassAsInt == null || maxClassAsInt == null || priceAsDouble == null -> {
+                    trimmedName.isBlank() || trimmedAge.isBlank() || trimmedEmail.isBlank() || minClassAsInt == null || maxClassAsInt == null || priceAsDouble == null -> {
                         errorMessage = "Please fill out all fields."
                     }
                     ageAsInt == null -> {
                         errorMessage = "Please enter a valid number for age."
                     }
+
                     minClassAsInt > maxClassAsInt -> {
                         errorMessage = "Please enter a valid range for classes."
                     }
@@ -149,8 +161,12 @@ fun CommonScreenUi(
                         errorMessage = "Please enter a valid range for classes."
                     }
 
+                    priceAsDouble < 0 -> {
+                        errorMessage = "Please enter a valid number for price."
+                    }
+
                     isEdit -> {
-                        viewModel.editTutor(viewModel.currentTutor!!.id, trimmedName, ageAsInt, minClassAsInt, maxClassAsInt, priceAsDouble)
+                        viewModel.editTutor(viewModel.currentTutor!!.id, trimmedName, ageAsInt, trimmedEmail, minClassAsInt, maxClassAsInt, priceAsDouble)
                         navController.popBackStack(Screens.Home.name, inclusive = false)
 
                     }
@@ -158,7 +174,7 @@ fun CommonScreenUi(
                     else -> {
 
                         // Validation passed
-                        viewModel.addTutor(trimmedName, ageAsInt, minClassAsInt, maxClassAsInt, priceAsDouble)
+                        viewModel.addTutor(trimmedName, ageAsInt, trimmedEmail, minClassAsInt, maxClassAsInt, priceAsDouble)
                         navController.popBackStack(Screens.Home.name, inclusive = false)
                     }
                 }

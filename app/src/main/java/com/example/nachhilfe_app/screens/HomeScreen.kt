@@ -94,6 +94,7 @@ private fun TutorListItem(tutor: Tutor, isOwner: Boolean, viewModel: TutorViewMo
                     text = "Alter: ${tutor.age}",
                     color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
+
                 Text(
                     text = try {
                         "Klasse ${tutor.minClass} bis ${tutor.maxClass}"
@@ -104,6 +105,10 @@ private fun TutorListItem(tutor: Tutor, isOwner: Boolean, viewModel: TutorViewMo
                 val format: NumberFormat = NumberFormat.getCurrencyInstance()
                 Text(
                     text = "Preis: ${format.format(tutor.price)} "
+                )
+                Text(
+                    text = "E-Mail Adresse: \n${tutor.email}",
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
             }
             if (isOwner) { // Conditionally display the button

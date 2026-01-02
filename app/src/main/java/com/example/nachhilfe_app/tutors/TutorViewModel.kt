@@ -23,11 +23,11 @@ class TutorViewModel(val userId: String) : ViewModel() {
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading
 
-    fun addTutor(name: String, age: Int, minClass: Int, maxClass: Int, price: Double) {
+    fun addTutor(name: String, age: Int, email: String, minClass: Int, maxClass: Int, price: Double) {
         viewModelScope.launch {
             _isLoading.value = true
             try {
-                repository.addTutor(Tutor(name = name, age = age, userId = userId, minClass = minClass, maxClass = maxClass, price = price))
+                repository.addTutor(Tutor(name = name, age = age, email = email, userId = userId, minClass = minClass, maxClass = maxClass, price = price))
             } catch (e: Exception) {
                 // Optional: handle error, e.g., log it
             } finally {
@@ -48,12 +48,13 @@ class TutorViewModel(val userId: String) : ViewModel() {
         tutorId: String,
         name: String = currentTutor!!.name,
         age: Int = currentTutor!!.age,
+        email: String = currentTutor!!.email,
         minClass: Int = currentTutor!!.minClass,
         maxClass: Int = currentTutor!!.maxClass,
         price: Double = currentTutor!!.price
     ) {
         viewModelScope.launch {
-            repository.editTutor(tutorId, name, age, minClass, maxClass, price, userId)
+            repository.editTutor(tutorId, name, age, email, minClass, maxClass, price, userId)
         }
     }
 }

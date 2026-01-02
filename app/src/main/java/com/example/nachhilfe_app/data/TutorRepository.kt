@@ -35,6 +35,7 @@ class TutorRepository {
         tutorId: String,
         name: String,
         age: Int,
+        email: String,
         minClass: Int,
         maxClass: Int,
         price: Double,

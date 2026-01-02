@@ -16,6 +16,7 @@ fun EditScreen(
         navController = navController,
         nameLabel = "New Name",
         ageLabel = "New Age",
+        emailLabel = "New Email",
         buttonText = "Edit Tutor",
         isEdit = true,
         modifier = modifier

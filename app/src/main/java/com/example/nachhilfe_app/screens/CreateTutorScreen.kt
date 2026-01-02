@@ -17,6 +17,7 @@ fun CreateTutorScreen(
         navController = navController,
         nameLabel = "Name",
         ageLabel = "Age",
+        emailLabel = "Email",
         buttonText = "Create Tutor",
         modifier = modifier
     )
