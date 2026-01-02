@@ -1,3 +1,29 @@
 <resources>
     <string name="app_name">Nachhilfe_App</string>
+    <string name="angebote">Angebote</string>
+    <string name="erstellen">Erstellen</string>
+    <string name="bearbeiten">Bearbeiten</string>
+    <string name="loeschen">Löschen</string>
+    <string name="tutor_hinzufuegen">Tutor Hinzufügen</string>
+    <string name="zurueck">Zurück</string>
+    <string name="name">Name</string>
+    <string name="alter">Alter</string>
+    <string name="email">E-Mail Adresse</string>
+    <string name="hinzufuegen">Hinzufügen</string>
+    <string name="neuer_name">Neuer Name</string>
+    <string name="neues_alter">Neues Alter</string>
+    <string name="neue_email">Neue E-Mail Adresse</string>
+    <string name="aendern">Ändern</string>
+    <string name="error_message_1">Bitte füllen sie alle Felder aus</string>
+    <string name="error_message_2">Bitte geben sie eine gültige Zahl für das Alter ein</string>
+    <string name="error_message_3">Bitte geben sie einen gültigen Klassenbereich ein</string>
+    <string name="error_message_4">"Bitte geben sie einen gültigen Preis ein."</string>
+    <string name="klasse">Klasse</string>
+    <string name="bis">bis</string>
+    <string name="preis_pro_stunde">Preis pro Stunde:</string>
+    <string name="alter_doppelpunkt">Alter:</string>
+    <string name="preis_doppelpunkt">Preis:</string>
+    <string name="email_adresse_doppelpunkt">E-Mail Adresse:</string>
+
+
 </resources>

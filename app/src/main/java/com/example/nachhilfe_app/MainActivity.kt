@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -22,6 +23,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -35,10 +37,11 @@ import com.example.nachhilfe_app.tutors.TutorViewModelFactory
 import com.example.nachhilfe_app.ui.theme.Nachhilfe_AppTheme
 import com.example.nachhilfe_app.util.UserIdManager
 
-enum class Screens(val title: String) {
-    Home("Home"),
-    CreateTutor("Create Tutor"),
-    EditTutor("Edit Tutor")
+enum class Screens(@StringRes val title: Int) {
+    Home(
+        title = R.string.angebote),
+    CreateTutor(R.string.tutor_hinzufuegen),
+    EditTutor(R.string.bearbeiten)
 }
 
 class MainActivity : ComponentActivity() {
@@ -75,7 +78,7 @@ fun TutorApp(
         modifier = modifier.fillMaxSize(),
         topBar = {
             TopAppBar(
-                title = { Text("Angebote") },
+                title = { Text(stringResource(currentScreen.title)) },
                 navigationIcon = {
                     if (navController.previousBackStackEntry != null) {
                         IconButton(
@@ -83,7 +86,7 @@ fun TutorApp(
                             colors = IconButtonDefaults.iconButtonColors(MaterialTheme.colorScheme.secondaryContainer)) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = "Back",
+                                contentDescription = stringResource(R.string.zurueck),
                             )
 
                         }
@@ -96,7 +99,7 @@ fun TutorApp(
                 FloatingActionButton(onClick = {
                     navController.navigate(Screens.CreateTutor.name)
                 }) {
-                    Icon(Icons.Default.Add, contentDescription = "Add Tutor")
+                    Icon(Icons.Default.Add, contentDescription = stringResource(R.string.tutor_hinzufuegen))
                 }
             }
         }

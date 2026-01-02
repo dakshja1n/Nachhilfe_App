@@ -17,7 +17,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,8 +24,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.example.nachhilfe_app.R
 import com.example.nachhilfe_app.Screens
 import com.example.nachhilfe_app.data.Tutor
 import com.example.nachhilfe_app.tutors.TutorViewModel
@@ -92,25 +93,23 @@ private fun TutorListItem(tutor: Tutor, isOwner: Boolean, viewModel: TutorViewMo
                     style = MaterialTheme.typography.headlineSmall
                 )
                 Text(
-                    text = "Alter: ${tutor.age}",
+                    text = "${stringResource(R.string.alter_doppelpunkt)} ${tutor.age}",
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                 )
 
                 Text(
-                    text = try {
-                        "Klasse ${tutor.minClass} bis ${tutor.maxClass}"
-                    } catch (e: NoSuchElementException) {
-                        "Keine Klassen"
-                    },
+                    text =
+                        "${stringResource(R.string.klasse)} ${tutor.minClass}" +
+                                " ${stringResource(R.string.bis)} ${tutor.maxClass}",
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                 )
                 val format: NumberFormat = NumberFormat.getCurrencyInstance()
                 Text(
-                    text = "Preis: ${format.format(tutor.price)} ",
+                    text = "${stringResource(R.string.preis_doppelpunkt)} ${format.format(tutor.price)} ",
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                 )
                 Text(
-                    text = "E-Mail Adresse: \n${tutor.email}",
+                    text = "${stringResource(R.string.email_adresse_doppelpunkt)} \n${tutor.email}",
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                 )
             }
@@ -125,11 +124,11 @@ private fun TutorListItem(tutor: Tutor, isOwner: Boolean, viewModel: TutorViewMo
                             navController.navigate(Screens.EditTutor.name)
                         }
                     ) {
-                        Icon(Icons.Default.Edit, contentDescription = "Edit")
+                        Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.bearbeiten))
                     }
 
                     IconButton(onClick = onDeleteClick) {
-                        Icon(Icons.Default.Delete, contentDescription = "Delete")
+                        Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.loeschen))
                     }
                 }
 

@@ -47,6 +47,7 @@ class TutorRepository {
             tutorRef.update(
                 FirestoreCollections.TutorFields.NAME, name,
                 FirestoreCollections.TutorFields.AGE, age,
+                FirestoreCollections.TutorFields.EMAIL, email,
                 FirestoreCollections.TutorFields.MINCLASS, minClass,
                 FirestoreCollections.TutorFields.MAXCLASS, maxClass,
                 FirestoreCollections.TutorFields.PRICE, price

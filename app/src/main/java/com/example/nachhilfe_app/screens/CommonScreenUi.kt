@@ -25,11 +25,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.example.nachhilfe_app.R
 import com.example.nachhilfe_app.Screens
 import com.example.nachhilfe_app.tutors.TutorViewModel
 
@@ -52,6 +54,10 @@ fun CommonScreenUi(
     var price by rememberSaveable { mutableStateOf("") }
     var errorMessage by rememberSaveable { mutableStateOf<String?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
+    val errorMessage1 = stringResource(R.string.error_message_1)
+    val errorMessage2 = stringResource(R.string.error_message_2)
+    val errorMessage3 = stringResource(R.string.error_message_3)
+    val errorMeesage4 = stringResource(R.string.error_message_4)
 
     ShowSnackbar(errorMessage, snackbarHostState) { errorMessage = null }
 
@@ -141,28 +147,29 @@ fun CommonScreenUi(
                 val maxClassAsInt = maxClass.toIntOrNull()
                 val priceAsDouble = price.toDoubleOrNull()
 
+
                 // Perform validation
 
                 when {
                     trimmedName.isBlank() || trimmedAge.isBlank() || trimmedEmail.isBlank() || minClassAsInt == null || maxClassAsInt == null || priceAsDouble == null -> {
-                        errorMessage = "Please fill out all fields."
+                        errorMessage = errorMessage1
                     }
-                    ageAsInt == null -> {
-                        errorMessage = "Please enter a valid number for age."
+                    ageAsInt == null || ageAsInt <= 0 -> {
+                        errorMessage = errorMessage2
                     }
 
                     minClassAsInt > maxClassAsInt -> {
-                        errorMessage = "Please enter a valid range for classes."
+                        errorMessage = errorMessage3
                     }
                     minClassAsInt < 5 -> {
-                        errorMessage = "Please enter a valid range for classes."
+                        errorMessage = errorMessage3
                     }
                     maxClassAsInt > 12 -> {
-                        errorMessage = "Please enter a valid range for classes."
+                        errorMessage = errorMessage3
                     }
 
                     priceAsDouble < 0 -> {
-                        errorMessage = "Please enter a valid number for price."
+                        errorMessage = errorMeesage4
                     }
 
                     isEdit -> {
@@ -217,7 +224,7 @@ fun ClassesInformation(
         modifier = modifier
     ) {
         Text(
-            text = "Klasse",
+            text = stringResource(R.string.klasse),
             modifier = Modifier.padding(8.dp)
 
         )
@@ -235,7 +242,7 @@ fun ClassesInformation(
         )
 
         Text(
-            text = "bis",
+            text = stringResource(R.string.bis),
             modifier = Modifier.padding(8.dp)
         )
 
@@ -264,7 +271,7 @@ fun PriceInformation(
         modifier = modifier
     ) {
         Text(
-            text = "Preis pro Stunde:",
+            text = stringResource(R.string.preis_pro_stunde),
             modifier = Modifier.padding(8.dp)
         )
         OutlinedTextField(
