@@ -17,6 +17,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -72,7 +73,7 @@ fun HomeScreen(
 @Composable
 private fun TutorListItem(tutor: Tutor, isOwner: Boolean, viewModel: TutorViewModel, navController: NavController, onDeleteClick: () -> Unit) {
     Card(
-        colors = CardDefaults.cardColors(MaterialTheme.colorScheme.primaryContainer),
+        colors = CardDefaults.cardColors(MaterialTheme.colorScheme.secondaryContainer),
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
@@ -87,12 +88,12 @@ private fun TutorListItem(tutor: Tutor, isOwner: Boolean, viewModel: TutorViewMo
             Column {
                 Text(
                     text = tutor.name,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
                     style = MaterialTheme.typography.headlineSmall
                 )
                 Text(
                     text = "Alter: ${tutor.age}",
-                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
                 )
 
                 Text(
@@ -100,15 +101,17 @@ private fun TutorListItem(tutor: Tutor, isOwner: Boolean, viewModel: TutorViewMo
                         "Klasse ${tutor.minClass} bis ${tutor.maxClass}"
                     } catch (e: NoSuchElementException) {
                         "Keine Klassen"
-                    }
+                    },
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
                 )
                 val format: NumberFormat = NumberFormat.getCurrencyInstance()
                 Text(
-                    text = "Preis: ${format.format(tutor.price)} "
+                    text = "Preis: ${format.format(tutor.price)} ",
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
                 )
                 Text(
                     text = "E-Mail Adresse: \n${tutor.email}",
-                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
                 )
             }
             if (isOwner) { // Conditionally display the button
